@@ -2,7 +2,6 @@
 // Licensed under the MIT license.
 
 import * as React from "react";
-import * as R from "../../resources";
 
 import { EventSubscription, Prototypes, Specification } from "../../../core";
 import { Actions } from "../../actions";

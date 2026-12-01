@@ -19,7 +19,7 @@ import {
   ZoomInfo,
 } from "../../../core";
 import { Actions, DragData } from "../../actions";
-import { SVGImageIcon, ZoomableCanvas } from "../../components";
+import { SVGImageIcon } from "../../components";
 import { DragContext, DragModifiers, Droppable } from "../../controllers";
 import { renderGraphicalElementSVG, renderSVGDefs } from "../../renderer";
 import { AppStore, MarkSelection } from "../../stores";

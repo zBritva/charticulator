@@ -2,9 +2,6 @@
 // Licensed under the MIT license.
 
 import { Application } from "./application";
-import { CDNBackend } from "./backend/cdn";
-import { HybridBackend } from "./backend/hybrid";
-import { IndexedDBBackend } from "./backend/indexed_db";
 
 /**
  * ![App workflow](media://workflow.png)

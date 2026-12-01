@@ -28,7 +28,7 @@ import { MenuItem } from "@fluentui/react-menu";
 import { MenuList } from "@fluentui/react-menu";
 import { MenuTrigger } from "@fluentui/react-menu";
 import { PopoverTrigger } from "@fluentui/react-popover";
-import { tokens, Toolbar, ToolbarButton, ToolbarDivider } from "@fluentui/react-components";
+import { tokens, Toolbar, ToolbarButton } from "@fluentui/react-components";
 
 import { getSVGIcon } from "../resources";
 import { EditorType } from "../stores/app_store";
@@ -751,13 +751,6 @@ export interface ObjectButtonProps {
 export const ObjectButton: React.FC<ObjectButtonProps> = (props) => {
   const { store, dispatcher } = React.useContext(MainReactContext);
   const [, setRenderVersion] = React.useState(0);
-
-  const getIsActive = React.useCallback(() => {
-    return (
-      store.currentTool == props.classID &&
-      store.currentToolOptions == props.options
-    );
-  }, [store.currentTool, store.currentToolOptions, props.classID, props.options]);
 
   React.useEffect(() => {
     const token = store.addListener(AppStore.EVENT_CURRENT_TOOL, () => {

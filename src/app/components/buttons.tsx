@@ -2,7 +2,6 @@
 // Licensed under the MIT license.
 import * as React from "react";
 
-import { classNames } from "../utils";
 import { DraggableElement } from "./draggable";
 import { SVGImageIcon } from "./icons";
 
@@ -10,10 +9,8 @@ import * as R from "../resources";
 import { strings } from "../../strings";
 import { Button } from "@fluentui/react-button";
 import { ToolbarButton } from "@fluentui/react-toolbar";
-import { Dialog, DialogActions, DialogBody, DialogContent, DialogSurface, DialogTitle, DialogTrigger, DrawerBody, DrawerHeader, DrawerHeaderTitle, OverlayDrawer, Slot, tokens } from "@fluentui/react-components";
-import { Dismiss24Regular } from "@fluentui/react-icons";
+import { OverlayDrawer, Slot } from "@fluentui/react-components";
 import { FileView, MainTabs } from "../views/file_view";
-import { AbstractBackend } from "../backend/abstract";
 import { AppStore } from "../stores";
 
 export interface ToolButtonProps {
