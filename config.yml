@@ -58,7 +58,7 @@ ExternalDatasets:
 CorsPolicy:
   Embedded: true
 
-EditorType: "embeddedapp"
+EditorType: "chart"
 
 #------------------------------------------------
 # Backend configuration

@@ -1,8 +1,6 @@
 import React from "react";
 import type { FluentIconsProps } from "@fluentui/react-icons";
 import { BinRecycle20Regular } from "@fluentui/react-icons";
-import { Edit20Regular } from "@fluentui/react-icons";
-
 
 import Chart from "../../../resources/icons/icons_chart.svg?react";
 import TriangleRightBottomSvg from "../../../resources/icons/icons_triangle-right-bottom.svg?react";

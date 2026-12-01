@@ -4,8 +4,7 @@
 
 import * as React from "react";
 import { CSSProperties } from "react";
-import { Search12Filled, Search12Regular } from "@fluentui/react-icons";
-import * as ReactDOM from "react-dom";
+import { Search12Filled } from "@fluentui/react-icons";
 
 import * as globals from "../../../globals";
 import * as R from "../../../resources";

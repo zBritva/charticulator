@@ -3,7 +3,6 @@
 import * as React from "react";
 import { AppStore } from "./stores";
 import { Action } from "./actions/actions";
-import { strings } from "../strings";
 
 export interface MainContextInterface {
   store: AppStore;

@@ -7,7 +7,6 @@ import { TemplateParameters } from ".";
 import { Controls, CreatingInteraction } from "./common";
 import { MappingType } from "../specification";
 import { strings } from "../../strings";
-import { Slot } from "@fluentui/react-utilities";
 
 export interface AttributeDescription {
   name: string;

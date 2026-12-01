@@ -2,23 +2,18 @@
 // Licensed under the MIT license.
 
 import * as React from "react";
-import * as ReactDOM from "react-dom";
 import * as globals from "../globals";
 import * as R from "../resources";
 
 import { Dialog, DialogActions } from "@fluentui/react-dialog";
 import { Button } from "@fluentui/react-button";
 
-import { deepClone, EventSubscription } from "../../core";
 import { Actions } from "../actions";
-import { AppButton, AppButtonWithDialog, FluentUIMenuButton, SVGImageIcon } from "../components";
+import { AppButtonWithDialog, FluentUIMenuButton, SVGImageIcon } from "../components";
 import { MainReactContext } from "../context_component";
 import {
   ModalView,
-  PopupAlignment,
-  PopupContainer,
   PopupController,
-  PopupView,
 } from "../controllers";
 
 import { FileView, MainTabs } from "./file_view";
@@ -33,8 +28,8 @@ import { PositionsLeftRight, UndoRedoLocation } from "../main_view";
 import { getConfig } from "../config";
 import { EditorType } from "../stores/app_store";
 import { DeleteDialog } from "./panels/delete_dialog";
-import { Label, Popover, PopoverSurface, PopoverTrigger, Switch, Text, tokens, Toolbar } from "@fluentui/react-components";
-import { ArrowExportRegular, ArrowExportRtlRegular, ArrowImportRegular, ArrowRedoFilled, ArrowUndoFilled, CurrencyDollarEuroFilled, DocumentRegular, FolderOpenRegular, Question16Filled, Question16Regular, SaveRegular } from "@fluentui/react-icons";
+import { Popover, PopoverSurface, PopoverTrigger, Switch, Text, tokens, Toolbar } from "@fluentui/react-components";
+import { ArrowExportRegular, ArrowExportRtlRegular, ArrowRedoFilled, ArrowUndoFilled, CurrencyDollarEuroFilled, DocumentRegular, FolderOpenRegular, Question16Filled, SaveRegular } from "@fluentui/react-icons";
 
 declare let CHARTICULATOR_PACKAGE: {
   version: string;
@@ -180,6 +175,20 @@ export interface MenuBarProps {
   darkTheme: boolean;
 }
 
+
+const keyboardMap: { [name: string]: string } = {
+  "ctrl-z": "undo",
+  "ctrl-y": "redo",
+  "ctrl-s": "save",
+  "ctrl-shift-s": "export",
+  "ctrl-n": "new",
+  "ctrl-o": "open",
+  backspace: "delete",
+  delete: "delete",
+  escape: "escape",
+};
+
+// eslint-disable-next-line max-lines-per-function
 export function MenuBar(props: MenuBarProps) {
   const context = React.useContext(MainReactContext);
   const store = context.store;
@@ -187,27 +196,12 @@ export function MenuBar(props: MenuBarProps) {
   const [, forceUpdate] = React.useState(0);
   const popupController = React.useRef(new PopupController());
 
-  const dispatch = (action: { dispatch: (dispatcher: any) => void }) => {
+  const dispatch = React.useCallback((action: { dispatch: (dispatcher: any) => void }) => {
     action.dispatch(store.dispatcher);
-  };
+  }, [store]);
 
-  const keyboardMap: { [name: string]: string } = {
-    "ctrl-z": "undo",
-    "ctrl-y": "redo",
-    "ctrl-s": "save",
-    "ctrl-shift-s": "export",
-    "ctrl-n": "new",
-    "ctrl-o": "open",
-    backspace: "delete",
-    delete: "delete",
-    escape: "escape",
-  };
 
-  const hideFileModalWindow = () => {
-    globals.popupController.reset();
-  };
-
-  const showFileModalWindow = (defaultTab: MainTabs = MainTabs.open, isEmbedded: boolean) => {
+  const showFileModalWindow = React.useCallback((defaultTab: MainTabs = MainTabs.open, isEmbedded: boolean) => {
     if (store.disableFileView) {
       return;
     }
@@ -227,7 +221,7 @@ export function MenuBar(props: MenuBarProps) {
       },
       { anchor: null }
     );
-  };
+  }, [store]);
 
   React.useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -295,7 +289,7 @@ export function MenuBar(props: MenuBarProps) {
       editor.remove();
       graphics.remove();
     };
-  }, [store]);
+  }, [store, dispatch, showFileModalWindow]);
 
   const renderSaveWithConfirmation = () => {
     return (
@@ -416,36 +410,6 @@ export function MenuBar(props: MenuBarProps) {
     );
   };
 
-  const renderExportButton = (menuProps: MenuBarProps) => {
-    return (
-      <>
-        <FluentUIMenuButton
-          icon={<SVGImageIcon url={R.getSVGIcon("toolbar/export-template")} width={16} height={16} />}
-          text=""
-          title={strings.menuBar.exportTemplate}
-          onClick={
-            menuProps.handlers?.onExportTemplateClick ||
-            (() => {
-              const template = deepClone(store.buildChartTemplate());
-              const target = store.createExportTemplateTarget(
-                strings.menuBar.defaultTemplateName,
-                template
-              );
-              const targetProperties: { [name: string]: string } = {};
-              for (const property of target.getProperties()) {
-                targetProperties[property.name] =
-                  store.getPropertyExportName(property.name) ||
-                  property.default;
-              }
-
-              dispatch(new Actions.ExportTemplate("", target, targetProperties));
-            })
-          }
-        />
-      </>
-    );
-  };
-
   const renderSponsorButton = (menuProps: MenuBarProps) => {
     return (
       <>
@@ -469,19 +433,6 @@ export function MenuBar(props: MenuBarProps) {
           onClick={
             menuProps.handlers?.onSupportDevClick || (() => window.open("https://github.com/sponsors/aveirun", "_blank"))
           }
-        />
-      </>
-    );
-  };
-
-  const renderCopyToClipboard = (menuProps: MenuBarProps) => {
-    return (
-      <>
-        <FluentUIMenuButton
-          icon={<SVGImageIcon url={R.getSVGIcon("Copy")} width={16} height={16} />}
-          text=""
-          title={strings.menuBar.copyTemplate}
-          onClick={menuProps.handlers?.onCopyToClipboardClick}
         />
       </>
     );

@@ -44,6 +44,7 @@
     "./container.css": "./dist/styles/container.css"
   },
   "scripts": {
+    "postinstall": "npx playwright install",
     "dev": "node build.js",
     "prebuild": "pegjs --format commonjs --allowed-start-rules start,start_text -o src/core/expression/parser.js src/core/expression/parser.pegjs",
     "build": "node  --max_old_space_size=8192 build.js --mode=production",
@@ -160,7 +161,7 @@
     "@fluentui/react-components": "9.74.9",
     "@fluentui/react-datepicker-compat": "0.6.39",
     "@fluentui/react-icons": "^2.0.343",
-    "@playwright/test": "^1.62.1",
+    "@playwright/test": "^1.65.1",
     "@silevis/reactgrid": "4.1.17",
     "@types/chai": "4.3.11",
     "@types/d3": "4.9.0",

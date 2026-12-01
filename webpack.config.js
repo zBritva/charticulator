@@ -202,10 +202,10 @@ module.exports = (env, { mode }) => {
       //   react: 'module react',
       //   'react-dom': 'module react-dom',
       // },
-      // No eval, and no source maps, in the npm production package.
-      // Use devtool: "source-map" here if external maps are needed.
-      ...(npmProduction ? { devtool: false } : {}),
-      optimization: libraryOptimization,
+      optimization: {
+        minimize: true,
+        usedExports: true,
+      },
       cache: {
         type: 'filesystem',
         allowCollectingMemory: true,
