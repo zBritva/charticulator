@@ -10,13 +10,12 @@ import {
 } from "@fluentui/react-popover";
 import { Button } from "@fluentui/react-button";
 
-import * as R from "../../resources";
 import { strings } from "../../../strings";
 import { isInIFrame } from "../../utils";
 import { Actions } from "../../actions";
-import { SVGImageIcon } from "../../components";
 import { MainContextInterface } from "../../context_component";
 import { getDefaultColorGeneratorResetFunction } from "../../../core";
+import { BinRecycleFullRegular } from "@fluentui/react-icons";
 
 interface DeleteDialogProps {
   context: MainContextInterface;
@@ -50,11 +49,10 @@ export const DeleteDialog = ({ context }: DeleteDialogProps): JSX.Element => {
       <Popover open={!isHidden}>
         <PopoverTrigger>
           <Button
-            icon={<SVGImageIcon url={R.getSVGIcon("toolbar/trash")} />}
+            icon={<BinRecycleFullRegular />}
             title={strings.menuBar.reset}
             onClick={onClick}
             appearance="transparent"
-            className="charticulator__button-menu-fluent"
           >
             {strings.menuBar.reset}
           </Button>
