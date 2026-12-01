@@ -1,6 +1,6 @@
 {
   "name": "@zbritva/charticulator",
-  "version": "2.7.9",
+  "version": "2.7.11",
   "files": [
     "dist"
   ],
@@ -44,12 +44,13 @@
     "./container.css": "./dist/styles/container.css"
   },
   "scripts": {
-    "postinstall": "npx playwright install",
+    "playwright": "npx playwright install",
     "dev": "node build.js",
     "prebuild": "pegjs --format commonjs --allowed-start-rules start,start_text -o src/core/expression/parser.js src/core/expression/parser.pegjs",
     "build": "node  --max_old_space_size=8192 build.js --mode=production",
     "build_dev": "node  --max_old_space_size=8192 build.js --mode=development",
-    "build_npm": "node  --max_old_space_size=8192 build.js npm --mode=production",
+    "build_npm": "node  --max_old_space_size=8192 build.js npm --mode=development",
+    "build_npm_prod": "node --max_old_space_size=8192 build.js npm --mode=production",
     "server": "node build.js server",
     "ssl_server": "node build.js ssl_server",
     "public_server": "node build.js public_server",
@@ -61,7 +62,7 @@
     "prettify": "prettier \"./src/**/*.{ts,tsx}\" \"./sass/**/*.{scss,sass}\"",
     "unit_test": "npx playwright test",
     "dev_test": "npx playwright test --ui",
-    "test": "npm run eslint && npm run dev && npm run unit_test",
+    "test": "npm run playwright && npm run eslint && npm run dev && npm run unit_test",
     "add_licenses": "license-check-and-add",
     "create_cert": "openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365 -nodes",
     "typedoc": "typedoc --options ./typedoc.json",
@@ -85,12 +86,16 @@
     ]
   },
   "dependencies": {
+    "@silevis/reactgrid": "4.1.17",
+    "@svgr/webpack": "^8.1.0"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0",
     "@fluentui/react-combobox": "9.17.7",
     "@fluentui/react-components": "9.74.9",
     "@fluentui/react-datepicker-compat": "0.6.39",
     "@fluentui/react-icons": "^2.0.343",
-    "@silevis/reactgrid": "4.1.17",
-    "@svgr/webpack": "^8.1.0",
     "d3-array": "3.2.4",
     "d3-color": "3.1.0",
     "d3-dsv": "3.0.1",
@@ -106,10 +111,6 @@
     "seedrandom": "3.0.5",
     "styled-components": "6.1.1",
     "svg-path-parser": "1.1.0"
-  },
-  "peerDependencies": {
-    "react": "^18.0.0 || ^19.0.0",
-    "react-dom": "^18.0.0 || ^19.0.0"
   },
   "license-check-and-add-config": {
     "folder": ".",
@@ -137,7 +138,12 @@
     "insert_license": true
   },
   "devDependencies": {
+    "@fluentui/react-combobox": "9.17.7",
+    "@fluentui/react-components": "9.74.9",
+    "@fluentui/react-datepicker-compat": "0.6.39",
+    "@fluentui/react-icons": "^2.0.343",
     "@playwright/test": "^1.65.1",
+    "@silevis/reactgrid": "4.1.17",
     "@types/chai": "4.3.11",
     "@types/d3": "4.9.0",
     "@types/file-saver": "1.3.0",
@@ -153,6 +159,15 @@
     "babel-loader": "8.2.2",
     "chai": "4.2.0",
     "css-loader": "6.8.1",
+    "d3-array": "3.2.4",
+    "d3-color": "3.1.0",
+    "d3-dsv": "3.0.1",
+    "d3-force": "3.0.0",
+    "d3-format": "3.1.0",
+    "d3-geo": "3.1.1",
+    "d3-hierarchy": "3.1.2",
+    "d3-scale": "4.0.2",
+    "d3-time-format": "4.1.0",
     "dom-to-json": "0.0.4",
     "dts-bundle-generator": "^9.5.1",
     "eslint": "8.56.0",
@@ -160,7 +175,9 @@
     "eslint-plugin-react-hooks": "4.6.0",
     "exports-loader": "^5.0.0",
     "file-loader": "6.2.0",
+    "file-saver": "1.3.8",
     "fs-extra": "7.0.1",
+    "hammerjs": "2.0.8",
     "handlebars": "^4.7.9",
     "http-server": "14.1.1",
     "husky": "8.0.3",
@@ -177,8 +194,11 @@
     "puppeteer": "^25.8.0",
     "raw-loader": "4.0.2",
     "sass": "1.69.5",
+    "seedrandom": "3.0.5",
     "sass-loader": "13.3.2",
     "style-loader": "4.0.0",
+    "styled-components": "6.1.1",
+    "svg-path-parser": "1.1.0",
     "svgson": "5.2.1",
     "ts-loader": "8.0.18",
     "ts-node": "10.2.1",
