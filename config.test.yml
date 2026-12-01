@@ -21,3 +21,8 @@ LegalNotices:
     <p>
       2024, Ilfat Galiev
     </p>
+
+CorsPolicy:
+  Embedded: false
+
+EditorType: "chart"
