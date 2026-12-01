@@ -145,7 +145,7 @@ module.exports = (env, { mode }) => {
       //   'react-dom': 'module react-dom',
       // },
       optimization: {
-        minimize: false,
+        minimize: true,
         usedExports: true,
       },
       cache: {
