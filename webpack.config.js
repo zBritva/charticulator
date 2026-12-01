@@ -18,6 +18,7 @@ module.exports = (env, { mode }) => {
   if (mode == null) {
     mode = "production";
   }
+  console.log('mode', mode);
   const extensions = ['.tsx', '.ts', '.jsx', '.js', '.css', '.svg'];
   const pegjsConfig = {
     test: /\.pegjs$/,
